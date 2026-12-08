@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bite and Chill | Good Food, Great Vibes</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-yellow: #FFC107;
+            --bright-yellow: #FFD600;
+            --pure-black: #0D0D0D;
+            --dark-gray: #1A1A1A;
+            --pure-white: #FFFFFF;
+            --off-white: #F8F9FA;
+            --text-muted: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--pure-white);
+            color: var(--pure-black);
+            line-height: 1.6;
+        }
+
+        /* Top Banner Section */
+        .top-banner {
+            width: 100%;
+            background-color: var(--pure-black);
+            text-align: center;
+            line-height: 0;
+        }
+
+        .top-banner img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Sticky Header: Logo Left, Call + 3-Line Right Corner */
+        header {
+            background-color: var(--pure-black);
+            color: var(--pure-white);
+            padding: 14px 4%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--primary-yellow);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--pure-white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--primary-yellow);
+        }
+
+        /* Right Side Controls (Call Button + 3-Line at Far Right Corner) */
+        .right-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-call-btn {
+            background-color: var(--primary-yellow);
+            color: var(--pure-black);
+            padding: 9px 18px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .header-call-btn:hover {
+            background-color: var(--bright-yellow);
+            transform: scale(1.05);
+        }
+
+        .menu-toggle-btn {
+            background: transparent;
+            border: 2px solid var(--primary-yellow);
+            color: var(--primary-yellow);
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .menu-toggle-btn:hover {
+            background-color: var(--primary-yellow);
+            color: var(--pure-black);
+        }
+
+        /* Slide-out Drawer Menu (Opens from Right Side) */
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 1999;
+            display: none;
+            backdrop-filter: blur(2px);
+        }
+
+        .drawer-overlay.active {
+            display: block;
+        }
+
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            height: 100%;
+            background-color: var(--pure-black);
+            border-left: 3px solid var(--primary-yellow);
+            z-index: 2000;
+            padding: 25px;
+            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .side-drawer.active {
+            right: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .drawer-header h3 {
+            color: var(--primary-yellow);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+        }
+
+        .close-drawer {
+            background: none;
+            border: none;
+            color: var(--pure-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .close-drawer:hover {
+            color: var(--primary-yellow);
+        }
+
+        .drawer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .drawer-links li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--pure-white);
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 500;
+            padding: 13px 16px;
+            border-radius: 10px;
+            background-color: var(--dark-gray);
+            border: 1px solid #2A2A2A;
+            transition: 0.3s;
+        }
+
+        .drawer-links li a i {
+            color: var(--primary-yellow);
+            width: 22px;
+            text-align: center;
+        }
+
+        .drawer-links li a:hover {
+            background-color: var(--primary-yellow);
+            color: var(--pure-black);
+            transform: translateX(-6px);
+        }
+
+        .drawer-links li a:hover i {
+            color: var(--pure-black);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(13, 13, 13, 0.82), rgba(13, 13, 13, 0.90)), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: var(--pure-white);
+            padding: 95px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 630px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(255, 193, 7, 0.15);
+            color: var(--primary-yellow);
+            border: 1px solid var(--primary-yellow);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.6rem;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--primary-yellow);
+            font-style: italic;
+        }
+
+        .hero p {
+            color: #CCCCCC;
+            font-size: 1.05rem;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-yellow);
+            color: var(--pure-black);
+            padding: 13px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--bright-yellow);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--pure-white);
+            color: var(--pure-white);
+            padding: 11px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--pure-white);
+            color: var(--pure-black);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background-color: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 193, 7, 0.35);
+            padding: 22px 26px;
+            border-radius: 16px;
+            text-align: center;
+            min-width: 135px;
+        }
+
+        .stat-box h3 {
+            color: var(--primary-yellow);
+            font-size: 1.9rem;
+            font-weight: 700;
+        }
+
+        .stat-box p {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+            color: var(--pure-white);
+        }
+
+        /* Menu Section with Interactive Category Filter */
+        .menu-section {
+            padding: 80px 5%;
+            background-color: var(--off-white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            color: var(--pure-black);
+        }
+
+        .section-header h2 span {
+            background-color: var(--primary-yellow);
+            padding: 0 12px;
+            border-radius: 6px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 9px 22px;
+            border-radius: 25px;
+            border: 2px solid var(--pure-black);
+            background-color: var(--pure-white);
+            color: var(--pure-black);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--pure-black);
+            color: var(--primary-yellow);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 28px;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background-color: var(--pure-white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border: 1px solid #EAEAEA;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary-yellow);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background-color: var(--primary-yellow);
+            color: var(--pure-black);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            z-index: 2;
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-title-row {
+            margin-bottom: 8px;
+        }
+
+        .card-title-row h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--pure-black);
+        }
+
+        .card-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            min-height: 42px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px dashed #DDDDDD;
+        }
+
+        .price {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--pure-black);
+        }
+
+        .dine-badge {
+            background-color: var(--pure-black);
+            color: var(--primary-yellow);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 6px;
+        }
+
+        /* Photo Gallery Section */
+        .gallery-section {
+            padding: 80px 5%;
+            background-color: var(--pure-white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            border-radius: 14px;
+            overflow: hidden;
+            height: 260px;
+            border: 3px solid var(--pure-black);
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Location & Call Section */
+        .location-section {
+            padding: 80px 5%;
+            background-color: var(--pure-black);
+            color: var(--pure-white);
+        }
+
+        .location-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .info-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            margin-bottom: 15px;
+        }
+
+        .info-box h2 span {
+            color: var(--primary-yellow);
+        }
+
+        .contact-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: var(--dark-gray);
+            padding: 18px 20px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: var(--pure-white);
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary-yellow);
+            transform: translateX(5px);
+        }
+
+        .action-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--primary-yellow);
+            color: var(--pure-black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 310px;
+            border-radius: 16px;
+            border: 3px solid var(--primary-yellow);
+        }
+
+        /* Social Media One-Click Buttons */
+        .social-bar {
+            background-color: var(--primary-yellow);
+            padding: 45px 5%;
+            text-align: center;
+            color: var(--pure-black);
+        }
+
+        .social-bar h3 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 28px;
+            border-radius: 30px;
+            background-color: var(--pure-black);
+            color: var(--pure-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .social-btn i {
+            color: var(--primary-yellow);
+            font-size: 1.2rem;
+        }
+
+        /* Terms & Conditions Section */
+        .terms-section {
+            background-color: var(--dark-gray);
+            color: #CCCCCC;
+            padding: 50px 5%;
+            border-top: 1px solid #2A2A2A;
+        }
+
+        .terms-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .terms-container h3 {
+            color: var(--primary-yellow);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .terms-container ul {
+            padding-left: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--pure-black);
+            color: #999999;
+            text-align: center;
+            padding: 25px 5%;
+            border-top: 1px solid #222;
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--primary-yellow);
+            font-weight: 600;
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .logo {
+                font-size: 1.5rem;
+            }
+            .header-call-btn {
+                padding: 8px 14px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Banner Image -->
+    <div class="top-banner">
+        <img src="https://i.ibb.co/BDYJXb9/file-00000000b7b88246b1aa56c275a0095d.png" alt="Bite and Chill Banner">
+    </div>
+
+    <!-- Header Navigation: Logo Left | Call & 3-Line Right Corner -->
+    <header>
+        <a href="#" class="logo">
+            <i class="fas fa-mug-hot" style="color: #FFC107;"></i> Bite <span>&</span> Chill
+        </a>
+
+        <div class="right-controls">
+            <a href="tel:+919876543210" class="header-call-btn">
+                <i class="fas fa-phone-alt"></i> <span>Call</span>
+            </a>
+            <button class="menu-toggle-btn" onclick="openDrawer()" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Slide-out Navigation Drawer (Slides from Right) -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+    <aside class="side-drawer" id="sideDrawer">
+        <div>
+            <div class="drawer-header">
+                <h3>Bite & Chill</h3>
+                <button class="close-drawer" onclick="closeDrawer()"><i class="fas fa-times"></i></button>
+            </div>
+            <ul class="drawer-links">
+                <li><a href="#menu" onclick="closeDrawer()"><i class="fas fa-utensils"></i> Menu</a></li>
+                <li><a href="#location" onclick="closeDrawer()"><i class="fas fa-map-marker-alt"></i> Location</a></li>
+                <li><a href="#social" onclick="closeDrawer()"><i class="fas fa-share-alt"></i> Social Media</a></li>
+                <li><a href="#terms" onclick="closeDrawer()"><i class="fas fa-file-contract"></i> Terms & Conditions</a></li>
+            </ul>
+        </div>
+        <div style="color: #888; font-size: 0.8rem; text-align: center;">
+            Good Food • Great Vibes
+        </div>
+    </aside>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="badge"><i class="fas fa-fire"></i> Freshly Brewed & Served Hot</div>
+            <h1>Where Good Food Meets <span>Great Vibes</span></h1>
+            <p>Welcome to <strong>Bite and Chill</strong> — your cozy corner for handcrafted specialty coffee, loaded burgers, crispy snacks, and unforgettable moments with friends.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary"><i class="fas fa-utensils"></i> Explore Menu</a>
+                <a href="#location" class="btn-outline"><i class="fas fa-map-marker-alt"></i> Find Location</a>
+            </div>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-box">
+                <h3>25+</h3>
+                <p>Coffee Blends</p>
+            </div>
+            <div class="stat-box">
+                <h3>Fresh</h3>
+                <p>Made To Order</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu & Price Section -->
+    <section id="menu" class="menu-section">
+        <div class="section-header">
+            <h2>Our Signature <span>Menu</span></h2>
+            <p>Freshly prepared to order. Visit our cafe to enjoy the best taste in town!</p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterMenu('all', this)">All Items</button>
+            <button class="filter-btn" onclick="filterMenu('coffee', this)">Coffee & Cold Brew</button>
+            <button class="filter-btn" onclick="filterMenu('snacks', this)">Burgers & Snacks</button>
+            <button class="filter-btn" onclick="filterMenu('bakery', this)">Bakery</button>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Item 1 -->
+            <div class="menu-card" data-category="coffee">
+                <span class="card-tag">Bestseller</span>
+                <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80" alt="Caramel Cappuccino">
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Caramel Cappuccino</h3>
+                    </div>
+                    <p class="card-desc">Rich espresso topped with velvety steamed milk foam and golden caramel drizzle.</p>
+                    <div class="card-footer">
+                        <span class="price">₹149</span>
+                        <span class="dine-badge">Hot Brew</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="menu-card" data-category="snacks">
+                <span class="card-tag">Chef's Pick</span>
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Classic Cheese Burger">
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Bite & Chill Burger</h3>
+                    </div>
+                    <p class="card-desc">Juicy double-patty loaded with melted cheddar cheese, crisp lettuce, and secret sauce.</p>
+                    <div class="card-footer">
+                        <span class="price">₹189</span>
+                        <span class="dine-badge">Signature Bite</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="menu-card" data-category="coffee">
+                <span class="card-tag">Chilled</span>
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="Iced Cold Brew">
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Hazelnut Cold Brew</h3>
+                    </div>
+                    <p class="card-desc">Slow-steeped 18-hour cold coffee infused with roasted hazelnut and sweet cream.</p>
+                    <div class="card-footer">
+                        <span class="price">₹169</span>
+                        <span class="dine-badge">Cold Coffee</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="menu-card" data-category="bakery">
+                <span class="card-tag">Sweet Treat</span>
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" alt="Chocolate Croissant">
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Choco Lava Croissant</h3>
+                    </div>
+                    <p class="card-desc">Flaky, buttery French-style baked croissant filled with warm dark Belgian chocolate.</p>
+                    <div class="card-footer">
+                        <span class="price">₹129</span>
+                        <span class="dine-badge">Fresh Bakery</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="menu-card" data-category="coffee">
+                <span class="card-tag">Must Try</span>
+                <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80" alt="Classic Flat White">
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Velvet Flat White</h3>
+                    </div>
+                    <p class="card-desc">Double ristretto espresso shots blended smoothly with micro-foamed whole milk.</p>
+                    <div class="card-footer">
+                        <span class="price">₹139</span>
+                        <span class="dine-badge">Espresso Bar</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="menu-card" data-category="snacks">
+                <span class="card-tag">Crispy</span>
+                <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" alt="Peri Peri Fries">
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Cheesy Peri-Peri Fries</h3>
+                    </div>
+                    <p class="card-desc">Golden crispy fries tossed in spicy peri-peri seasoning and topped with liquid cheese.</p>
+                    <div class="card-footer">
+                        <span class="price">₹119</span>
+                        <span class="dine-badge">Quick Snack</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="photos" class="gallery-section">
+        <div class="section-header">
+            <h2>Cafe <span>Photos</span> & Vibes</h2>
+            <p>Take a sneak peek into our cozy seating, latte art, and food platter</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="Cafe Interior">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" alt="Latte Art">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80" alt="Coffee Cup">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=600&q=80" alt="Evening Vibes">
+            </div>
+        </div>
+    </section>
+
+    <!-- Call & Location Section -->
+    <section id="location" class="location-section">
+        <div class="location-container">
+            <div class="info-box">
+                <h2>Visit <span>Bite and Chill</span></h2>
+                <p style="color: #CCCCCC;">Drop by for fresh coffee, hot snacks, and relaxing music. Tap below to call us directly or open Google Maps for directions.</p>
+
+                <div class="contact-cards">
+                    <!-- One-Click Call Button -->
+                    <a href="tel:+919876543210" class="action-btn">
+                        <div class="action-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <strong style="color: #FFC107; display: block;">Call Us Now (One-Click)</strong>
+                            <span>+91 98765 43210 • Open 10:00 AM – 10:30 PM</span>
+                        </div>
+                    </a>
+
+                    <!-- One-Click Location Button -->
+                    <a href="https://maps.google.com/?q=Cafe+Coffee+Shop" target="_blank" class="action-btn">
+                        <div class="action-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <strong style="color: #FFC107; display: block;">Our Cafe Location</strong>
+                            <span>Main Road, Near City Square, West Bengal • Tap for Directions</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <!-- Embedded Google Map -->
+                <iframe class="map-frame" 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.902442430139!2d87.371!3d23.791!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDQ3JzI3LjYiTiA4N8KwMjInMTUuNiJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" 
+                    allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- One-Click Social Media Bar -->
+    <div id="social" class="social-bar">
+        <h3>Connect With Us On Social Media</h3>
+        <div class="social-buttons">
+            <a href="https://www.youtube.com" target="_blank" class="social-btn">
+                <i class="fab fa-youtube"></i> YouTube
+            </a>
+            <a href="https://www.facebook.com" target="_blank" class="social-btn">
+                <i class="fab fa-facebook-f"></i> Facebook
+            </a>
+            <a href="https://www.instagram.com" target="_blank" class="social-btn">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a href="https://wa.me/919876543210" target="_blank" class="social-btn">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Section -->
+    <section id="terms" class="terms-section">
+        <div class="terms-container">
+            <h3>Terms & Conditions</h3>
+            <ul>
+                <li>All menu prices displayed on this website are subject to change without prior notice.</li>
+                <li>Food and beverages are prepared fresh upon order at our cafe counter; waiting time may vary during peak hours.</li>
+                <li>Outside food and drinks are not permitted inside the <strong>Bite and Chill</strong> cafe premises.</li>
+                <li>Images shown on the website are for illustration purposes; actual presentation may vary slightly.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Footer with Reserved Text -->
+    <footer>
+        <p>© 2026 <span>Bite and Chill</span> Coffee Shop. All Rights Reserved. | Good Food, Great Vibes.</p>
+    </footer>
+
+    <!-- Scripts for Drawer & Menu Category Filter -->
+    <script>
+        function openDrawer() {
+            document.getElementById('sideDrawer').classList.add('active');
+            document.getElementById('drawerOverlay').classList.add('active');
+        }
+
+        function closeDrawer() {
+            document.getElementById('sideDrawer').classList.remove('active');
+            document.getElementById('drawerOverlay').classList.remove('active');
+        }
+
+        function filterMenu(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.menu-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
